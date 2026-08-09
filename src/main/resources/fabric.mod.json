@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "autovoltv2",
+  "version": "${version}",
+  "name": "AutoVoltV2",
+  "description": "Auto-apre Vault e Ominous Vault se hai gia' la chiave giusta in mano. Filtro sull'oggetto in rotazione (Mace, Heavy Core, Trident, Libri con Wind Burst) + whitelist custom. Menu con K o /autovoltv2, toggle rapido con G.",
+  "authors": [
+    "Nick"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.autovoltv2.AutoVoltV2Client"
+    ]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

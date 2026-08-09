@@ -1,0 +1,39 @@
+name: Build AutoVoltV2
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del progetto
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Rendi eseguibile gradlew (se assente, generalo con gradle-wrapper-validation)
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            echo "gradlew non trovato, genero il wrapper con Gradle 8.10.2"
+            sudo apt-get update && sudo apt-get install -y unzip
+            wget -q https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -O /tmp/gradle.zip
+            unzip -q /tmp/gradle.zip -d /tmp
+            /tmp/gradle-8.10.2/bin/gradle wrapper --gradle-version 8.10.2
+          fi
+          chmod +x ./gradlew
+
+      - name: Build della mod
+        run: ./gradlew build --no-daemon
+
+      - name: Upload del jar compilato
+        uses: actions/upload-artifact@v4
+        with:
+          name: autovoltv2-jar
+          path: build/libs/*.jar
